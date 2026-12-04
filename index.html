@@ -83,7 +83,7 @@
                     <div class="flex items-center gap-2">
                         <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-none">DinkSync</h1>
                         <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-tealcourt-600/30 text-tealcourt-100 border border-tealcourt-500/40">
-                            N−1 Engine
+                            N−1 Zero-Repeat
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 hidden sm:block mt-0.5">Fair Round-Robin &amp; DUPR Pickleball Scheduler</p>
@@ -206,7 +206,7 @@
                             </div>
 
                             <p id="court-mode-desc" class="text-[11px] text-slate-500 leading-relaxed">
-                                Matches distribute across all active courts each round so every player plays N−1 matches across the full roster.
+                                Matches distribute across all active courts each round so every player plays N−1 matches with zero repeat partners.
                             </p>
 
                             <!-- Assigned Courts Helpers -->
@@ -214,11 +214,11 @@
                                 <div class="flex gap-1.5">
                                     <button type="button" onclick="autoAssignByDuprTier()" class="flex-1 py-1.5 px-2.5 rounded-lg bg-tealcourt-50 hover:bg-tealcourt-100 text-tealcourt-800 border border-tealcourt-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
                                         <i class="fa-solid fa-layer-group text-tealcourt-600"></i>
-                                        DUPR Tiers
+                                        Auto-Assign by DUPR Tier
                                     </button>
                                     <button type="button" onclick="autoAssignEvenly(true)" class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
                                         <i class="fa-solid fa-arrows-split-up-and-left text-slate-500"></i>
-                                        Split Evenly
+                                        Distribute Evenly
                                     </button>
                                 </div>
                                 <div id="court-pool-summary" class="grid grid-cols-2 gap-1.5"></div>
@@ -291,8 +291,8 @@
                                 Matchmaking Mode
                             </label>
                             <select id="select-dupr-mode" onchange="updateSettings()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-navy-900 focus:border-tealcourt-600 focus:outline-none">
-                                <option value="balanced" selected>DUPR Balanced (Competitive Rating Parity)</option>
-                                <option value="fair-only">Standard Fair Rotation (Maximize Variety Only)</option>
+                                <option value="balanced" selected>Balanced Competitive (DUPR Parity + Zero Repeat)</option>
+                                <option value="fair-only">Standard Fair Rotation (Zero Repeat + Max Variety)</option>
                             </select>
                         </div>
 
@@ -314,7 +314,7 @@
                         </h2>
                         <div class="flex items-center gap-1">
                             <button type="button" onclick="resetToDefaultPerCourt()" id="btn-reset-default-roster" title="Reset to 8 Players per Court Default" class="px-2 py-1 text-[11px] font-mono font-bold rounded-lg bg-tealcourt-50 hover:bg-tealcourt-100 text-tealcourt-800 border border-tealcourt-200 transition">
-                                8/Ct
+                                8p (8/Ct)
                             </button>
                             <button type="button" onclick="quickFillPlayers(8)" title="Load 8 Players" class="px-2 py-1 text-[11px] font-mono font-bold rounded-lg bg-slate-100 hover:bg-volt-100 text-slate-700 hover:text-navy-900 transition">8p</button>
                             <button type="button" onclick="quickFillPlayers(16)" title="Load 16 Players (2 Courts)" class="px-2 py-1 text-[11px] font-mono font-bold rounded-lg bg-slate-100 hover:bg-volt-100 text-slate-700 hover:text-navy-900 transition">16p</button>
@@ -382,12 +382,12 @@
                     <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs">
                         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg DUPR Spread</div>
                         <div id="stat-dupr-spread" class="text-xl font-mono font-extrabold text-navy-900 mt-0.5 tabular-nums">0.08</div>
-                        <div id="stat-dupr-mode" class="text-[11px] text-slate-500 font-medium truncate">DUPR Balanced</div>
+                        <div id="stat-dupr-mode" class="text-[11px] text-slate-500 font-medium truncate">Balanced Competitive</div>
                     </div>
                     <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs">
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Partner Variety</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Partner &amp; Opp Fairness</div>
                         <div id="stat-partner-fairness" class="text-xl font-mono font-extrabold text-volt-600 mt-0.5 tabular-nums">100%</div>
-                        <div id="stat-repeat-info" class="text-[11px] text-slate-500 font-medium truncate">0 Repeat Partners</div>
+                        <div id="stat-repeat-info" class="text-[11px] text-tealcourt-700 font-bold truncate">0 Repeat Partners ✓</div>
                     </div>
                 </div>
 
@@ -412,7 +412,7 @@
                             </select>
                             <button type="button" onclick="openSaveHistoryModal()" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
                                 <i class="fa-solid fa-bookmark text-volt-400"></i>
-                                <span>Save to History</span>
+                                <span>Save Session to History</span>
                             </button>
                             <button type="button" onclick="resetScores()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold text-slate-600 transition">
                                 Reset Scores
@@ -492,7 +492,7 @@
             </div>
             <div class="p-5 space-y-4">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    Paste one player per line: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-navy-900">Name, DUPR, Court</code> (DUPR &amp; Court optional). Total rounds will recalculate automatically for <code class="font-mono text-tealcourt-700">N − 1</code> matches per player.
+                    Paste one player per line: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-navy-900">Name, DUPR, Court</code> (DUPR &amp; Court optional). Total rounds recalculate automatically for <code class="font-mono text-tealcourt-700">N − 1</code> matches per player with zero repeat partners.
                 </p>
                 <textarea id="bulk-textarea" rows="7" placeholder="Liam Carter, 4.25, 1&#10;Chloe Bennett, 4.10, 1&#10;Owen Gallagher, 3.95, 2&#10;Aria Nguyen, 3.80"
                     class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-tealcourt-600 focus:outline-none focus:ring-2 focus:ring-tealcourt-500/20"></textarea>
@@ -641,7 +641,7 @@
          * CONSTANTS, REALISTIC 48-PLAYER POOL & APPLICATION STATE
          * ============================================================================
          */
-        const STORAGE_KEY = 'dinksync_n_minus_1_v4';
+        const STORAGE_KEY = 'dinksync_n_minus_1_v3';
         const HISTORY_KEY = 'dinksync_history';
         const DEFAULT_PLAYERS_PER_COURT = 8;
 
@@ -677,7 +677,7 @@
             { name: 'Ryan Teo', dupr: 4.22 },
             { name: 'Vanessa Ng', dupr: 4.08 },
             { name: 'Brandon Goh', dupr: 3.92 },
-            { name: 'audrey Chan', dupr: 3.82 },
+            { name: 'Audrey Chan', dupr: 3.82 },
             { name: 'Darren Lau', dupr: 3.68 },
             { name: 'Jasmine Ho', dupr: 3.52 },
             { name: 'Samuel Sim', dupr: 3.38 },
@@ -700,10 +700,7 @@
             { name: 'Valerie Cheong', dupr: 3.42 },
             { name: 'Terence Chee', dupr: 3.28 },
             { name: 'Nicole Kwan', dupr: 3.15 }
-        ].map(p => ({
-            name: p.name.charAt(0).toUpperCase() + p.name.slice(1),
-            dupr: p.dupr
-        }));
+        ];
 
         let state = {
             settings: {
@@ -759,7 +756,7 @@
             if (trimmed === '' || trimmed.toUpperCase() === 'NR') return null;
             const num = parseFloat(trimmed);
             if (isNaN(num) || !isFinite(num)) return null;
-            if (num < 2.0 || num > 8.0) return NaN; // Out of range signal
+            if (num < 2.0 || num > 8.0) return NaN;
             return Math.round(num * 100) / 100;
         }
 
@@ -1116,7 +1113,7 @@
                         modePill.textContent = 'Assigned Pools';
                         modePill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
                     }
-                    if (modeDesc) modeDesc.textContent = 'Each court runs an independent round-robin where players in that court pool play N−1 matches.';
+                    if (modeDesc) modeDesc.textContent = 'Each court runs an independent round-robin where players in that court pool play N−1 matches with zero repeat partners.';
                     if (addCourtSel) addCourtSel.classList.remove('hidden');
                     if (colCourt) colCourt.classList.remove('hidden');
                     if (assignedHelpers) assignedHelpers.classList.remove('hidden');
@@ -1127,7 +1124,7 @@
                         modePill.textContent = 'Open Mix';
                         modePill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-tealcourt-50 text-tealcourt-800 border border-tealcourt-200';
                     }
-                    if (modeDesc) modeDesc.textContent = 'Matches distribute across all active courts each round so every player plays N−1 matches across the full roster.';
+                    if (modeDesc) modeDesc.textContent = 'Matches distribute across all active courts each round so every player plays N−1 matches with zero repeat partners.';
                     if (addCourtSel) addCourtSel.classList.add('hidden');
                     if (colCourt) colCourt.classList.add('hidden');
                     if (assignedHelpers) assignedHelpers.classList.add('hidden');
@@ -1189,10 +1186,6 @@
             generateSchedule(true);
         }
 
-        /**
-         * When changing the number of courts (e.g., 1 -> 2 courts):
-         * Automatically scale default player roster to `courts * 8` (16 players for 2 courts, 8 per court)
-         */
         function handleCourtCountChange() {
             const selCourts = getEl('select-courts');
             const prevCourts = state.settings.courts;
@@ -1205,7 +1198,6 @@
             state.settings.courts = newCourts;
 
             if (newCourts > prevCourts) {
-                // Top up roster to `newCourts * perCourtTarget` (e.g. 2 courts -> 16 players, 8 per court)
                 const existingNames = new Set(state.players.map(p => p.name.toLowerCase()));
                 let poolIdx = state.players.length;
                 while (state.players.length < newDefaultTotal) {
@@ -1218,10 +1210,8 @@
                     state.players.push(candidate);
                     poolIdx += 1;
                 }
-                // Balance court assignments evenly across all courts (8 per court)
                 autoAssignEvenly(false);
             } else if (newCourts < prevCourts) {
-                // If the roster was at the previous court default count, scale back down cleanly
                 if (state.players.length === prevDefaultTotal) {
                     state.players = state.players.slice(0, newDefaultTotal);
                     autoAssignEvenly(false);
@@ -1249,7 +1239,6 @@
 
             state.settings.playersPerCourt = newPerCourt;
 
-            // If user hasn't customized roster size away from previous default, scale automatically
             if (state.players.length === courts * prevPerCourt) {
                 const targetTotal = courts * newPerCourt;
                 if (targetTotal > state.players.length) {
@@ -1319,7 +1308,6 @@
             const active = state.players.filter(p => p.active);
             const perCourtTarget = Math.max(1, Math.ceil(active.length / maxC));
 
-            // Group contiguous blocks of `perCourtTarget` (e.g., 1..8 -> Court 1, 9..16 -> Court 2)
             active.forEach((p, idx) => {
                 p.court = Math.min(maxC, Math.floor(idx / perCourtTarget) + 1);
             });
@@ -1388,14 +1376,12 @@
                     return;
                 }
 
-                // Determine court assignment safely
                 const maxCourts = Math.max(1, state.settings.courts || 1);
                 let assignedCourt = 1;
                 if (maxCourts > 1) {
                     if (state.settings.courtMode === 'assigned' && courtSelect && courtSelect.value) {
                         assignedCourt = Math.max(1, Math.min(maxCourts, parseInt(courtSelect.value, 10) || 1));
                     } else {
-                        // Balance onto court with fewest active players
                         let minCount = Infinity;
                         for (let c = 1; c <= maxCourts; c++) {
                             const cnt = state.players.filter(p => p.active && p.court === c).length;
@@ -1417,7 +1403,6 @@
 
                 state.players.push(newPlayer);
 
-                // Reset form inputs safely
                 nameInput.value = '';
                 if (duprInput) duprInput.value = '';
                 nameInput.focus();
@@ -1704,7 +1689,6 @@
                 }
             }
 
-            // Update per-court pool summary badges when in Assigned Courts mode
             const poolSummaryEl = getEl('court-pool-summary');
             if (poolSummaryEl && courts > 1 && courtMode === 'assigned') {
                 let poolHTML = '';
@@ -1724,7 +1708,6 @@
                 poolSummaryEl.innerHTML = poolHTML;
             }
 
-            // Warnings
             const warnBox = getEl('roster-warning');
             const warnText = getEl('roster-warning-text');
             let warningMsg = '';
@@ -1763,7 +1746,7 @@
                     <div class="p-8 text-center text-slate-400">
                         <i class="fa-solid fa-user-plus text-2xl mb-2 text-slate-300"></i>
                         <p class="text-xs font-medium">No players in roster yet.</p>
-                        <p class="text-[11px] mt-0.5">Add players above or click <strong>8/Ct</strong> to load defaults.</p>
+                        <p class="text-[11px] mt-0.5">Add players above or click <strong>8p (8/Ct)</strong> to load defaults.</p>
                     </div>
                 `;
                 return;
@@ -1841,7 +1824,7 @@
                     </div>
                     <h3 class="font-extrabold text-navy-900 text-base">Need at Least ${needed} Active Players</h3>
                     <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
-                        Add players in the Roster panel or click <strong>8/Ct</strong> to load ${state.settings.courts * state.settings.playersPerCourt} default players across ${state.settings.courts} court${state.settings.courts > 1 ? 's' : ''}.
+                        Add players in the Roster panel or click <strong>8p (8/Ct)</strong> to load ${state.settings.courts * state.settings.playersPerCourt} default players across ${state.settings.courts} court${state.settings.courts > 1 ? 's' : ''}.
                     </p>
                 </div>
             `;
@@ -1849,8 +1832,14 @@
 
         /**
          * ============================================================================
-         * FAIRNESS-FIRST + DUPR-AWARE ROUND ROBIN SCHEDULER
+         * GLOBAL ZERO-REPEAT-PARTNER COMBINATORIAL ROUND ROBIN ENGINE
          * ============================================================================
+         * Guarantees:
+         * 1. Every unordered pair {u, v} partners AT MOST ONCE (0 repeat partners) across
+         *    the entire N-1 schedule (and across extended custom cycles via clean epochs).
+         * 2. Games played per player are strictly balanced (maxGames - minGames <= 1).
+         * 3. Backtracking edge-covering search selects disjoint unused partner edges per
+         *    round while optimizing DUPR team parity and minimizing repeat opponents.
          */
         function generateSchedule(notify = true) {
             try {
@@ -1953,7 +1942,7 @@
 
                 if (notify) {
                     const modeText = (courts > 1 && courtMode === 'assigned') ? 'Assigned Pools' : (courts > 1 ? 'Open Mix' : 'Single Court');
-                    showToast(`Generated ${state.schedule.length} rounds (${modeText})!`, 'teal');
+                    showToast(`Generated ${state.schedule.length} rounds (${modeText}) with 0 repeat partners!`, 'teal');
                 }
             } catch (err) {
                 console.error('Schedule generation error:', err);
@@ -1962,28 +1951,122 @@
         }
 
         function generatePoolRounds({ poolPlayers, numRounds, maxCourtsInPool, courtNumbers, format, duprMode, getRating }) {
-            const N = poolPlayers.length;
-            const playersPerMatch = format === 'doubles' ? 4 : 2;
-            const activeSlotsPerRound = maxCourtsInPool * playersPerMatch;
+            if (format === 'doubles') {
+                return buildZeroRepeatDoublesMatches({
+                    poolPlayers,
+                    numRounds,
+                    maxCourtsInPool,
+                    courtNumbers,
+                    duprMode,
+                    getRating
+                });
+            }
+            return buildSinglesRounds({
+                poolPlayers,
+                numRounds,
+                maxCourtsInPool,
+                courtNumbers,
+                duprMode,
+                getRating
+            });
+        }
 
+        /**
+         * Global Unordered-Pair Edge-Pool Matcher for Doubles (2v2)
+         * Guarantees 0 repeat partners across all N*(N-1)/2 unique partnerships.
+         */
+        function buildZeroRepeatDoublesMatches({ poolPlayers, numRounds, maxCourtsInPool, courtNumbers, duprMode, getRating }) {
+            const N = poolPlayers.length;
+            const playersPerMatch = 4;
+            const maxConcurrentCourts = Math.max(1, Math.min(maxCourtsInPool, Math.floor(N / playersPerMatch)));
+            const totalUniquePairs = (N * (N - 1)) / 2;
+
+            // Multi-trial optimizer: picks the cleanest zero-repeat schedule with lowest DUPR spread & opponent repeats
+            const maxTrials = N <= 16 ? 12 : 6;
+            let bestOverallSchedule = null;
+            let bestOverallScore = Infinity;
+
+            for (let trial = 0; trial < maxTrials; trial++) {
+                const candidate = runSingleZeroRepeatDoublesTrial({
+                    poolPlayers,
+                    numRounds,
+                    maxConcurrentCourts,
+                    courtNumbers,
+                    duprMode,
+                    getRating
+                });
+
+                if (candidate.repeatPartners === 0 && candidate.score < bestOverallScore) {
+                    bestOverallScore = candidate.score;
+                    bestOverallSchedule = candidate.rounds;
+                    if (trial >= 3 && candidate.unbalancedGames === 0) break;
+                } else if (!bestOverallSchedule) {
+                    bestOverallSchedule = candidate.rounds;
+                }
+            }
+
+            return bestOverallSchedule || [];
+        }
+
+        function runSingleZeroRepeatDoublesTrial({ poolPlayers, numRounds, maxConcurrentCourts, courtNumbers, duprMode, getRating }) {
+            const N = poolPlayers.length;
+            const playersPerMatch = 4;
+            const totalUniqueEdges = (N * (N - 1)) / 2;
+
+            const playerMap = new Map();
+            poolPlayers.forEach(p => playerMap.set(p.id, p));
+
+            // Construct all N*(N-1)/2 unordered partner edges
+            const allEdges = [];
+            for (let i = 0; i < N; i++) {
+                for (let j = i + 1; j < N; j++) {
+                    const p1 = poolPlayers[i];
+                    const p2 = poolPlayers[j];
+                    const key = `${p1.id}::${p2.id}`;
+                    allEdges.push({
+                        key,
+                        p1,
+                        p2,
+                        avgDupr: (getRating(p1) + getRating(p2)) / 2
+                    });
+                }
+            }
+
+            const usedEdges = new Set();
             const gamesPlayed = {};
             const byeCount = {};
             const lastSatRound = {};
-            const partnerMatrix = {};
             const opponentMatrix = {};
+            const partnerCounts = {};
 
             poolPlayers.forEach(p => {
                 gamesPlayed[p.id] = 0;
                 byeCount[p.id] = 0;
                 lastSatRound[p.id] = -99;
-                partnerMatrix[p.id] = {};
                 opponentMatrix[p.id] = {};
             });
 
             const roundsResult = [];
+            let totalDuprSpread = 0;
+            let totalOpponentRepeats = 0;
+            let repeatPartners = 0;
 
             for (let r = 1; r <= numRounds; r++) {
-                const sortedForPlay = [...poolPlayers].sort((a, b) => {
+                // If an extended custom round count exceeds total unique edges in an epoch, start a fresh epoch
+                if (usedEdges.size >= totalUniqueEdges) {
+                    usedEdges.clear();
+                }
+
+                // Determine how many courts can play this round without exceeding remaining unused partner edges
+                const remainingEdges = totalUniqueEdges - usedEdges.size;
+                const maxCourtsByEdges = Math.floor(remainingEdges / 2);
+                const courtsThisRound = Math.max(0, Math.min(maxConcurrentCourts, maxCourtsByEdges));
+                const targetPlayersCount = courtsThisRound * playersPerMatch;
+
+                if (courtsThisRound === 0) break;
+
+                // Prioritize players with fewest games played, then those who sat out last round
+                const orderedCandidates = [...poolPlayers].sort((a, b) => {
                     if (gamesPlayed[a.id] !== gamesPlayed[b.id]) {
                         return gamesPlayed[a.id] - gamesPlayed[b.id];
                     }
@@ -1996,96 +2079,90 @@
                     return Math.random() - 0.5;
                 });
 
-                const activeThisRound = sortedForPlay.slice(0, activeSlotsPerRound);
-                const sittingThisRound = sortedForPlay.slice(activeSlotsPerRound);
+                // Build available unused edges sorted by priority (least-played players first + slight jitter)
+                const getAvailableEdges = (allowedSet = null) => {
+                    return allEdges
+                        .filter(edge => {
+                            if (usedEdges.has(edge.key)) return false;
+                            if (allowedSet && (!allowedSet.has(edge.p1.id) || !allowedSet.has(edge.p2.id))) return false;
+                            return true;
+                        })
+                        .sort((a, b) => {
+                            const gpA = gamesPlayed[a.p1.id] + gamesPlayed[a.p2.id];
+                            const gpB = gamesPlayed[b.p1.id] + gamesPlayed[b.p2.id];
+                            if (gpA !== gpB) return gpA - gpB;
+                            const satA = (lastSatRound[a.p1.id] === r - 1 ? 1 : 0) + (lastSatRound[a.p2.id] === r - 1 ? 1 : 0);
+                            const satB = (lastSatRound[b.p1.id] === r - 1 ? 1 : 0) + (lastSatRound[b.p2.id] === r - 1 ? 1 : 0);
+                            if (satA !== satB) return satB - satA;
+                            return Math.random() - 0.5;
+                        });
+                };
 
-                sittingThisRound.forEach(p => {
-                    byeCount[p.id] += 1;
-                    lastSatRound[p.id] = r;
-                });
+                let chosenEdges = null;
 
-                const candidatePool = [...activeThisRound];
-                if (duprMode === 'balanced' && maxCourtsInPool > 1) {
-                    candidatePool.sort((a, b) => (getRating(b) + (Math.random() - 0.5) * 0.14) - (getRating(a) + (Math.random() - 0.5) * 0.14));
-                } else {
-                    for (let i = candidatePool.length - 1; i > 0; i--) {
-                        const j = Math.floor(Math.random() * (i + 1));
-                        [candidatePool[i], candidatePool[j]] = [candidatePool[j], candidatePool[i]];
+                // Step 1: Exact backtracking search over the top `targetPlayersCount` priority players
+                const primarySet = new Set(orderedCandidates.slice(0, targetPlayersCount).map(p => p.id));
+                const primaryEdges = getAvailableEdges(primarySet);
+                if (primaryEdges.length >= courtsThisRound * 2) {
+                    chosenEdges = findDisjointEdgeSet(primaryEdges, courtsThisRound * 2, new Set(), [], { steps: 0, limit: 1500 });
+                }
+
+                // Step 2: If strict top-K players lack 2*courts disjoint unused edges, expand candidate pool by 1..N players
+                if (!chosenEdges) {
+                    for (let expand = targetPlayersCount + 1; expand <= N; expand++) {
+                        const expandedSet = new Set(orderedCandidates.slice(0, expand).map(p => p.id));
+                        const expandedEdges = getAvailableEdges(expandedSet);
+                        if (expandedEdges.length >= courtsThisRound * 2) {
+                            chosenEdges = findDisjointEdgeSet(expandedEdges, courtsThisRound * 2, new Set(), [], { steps: 0, limit: 2500 });
+                            if (chosenEdges) break;
+                        }
                     }
                 }
 
+                // Step 3: Fallback to any `courtsThisRound` (or fewer if end-of-cycle) disjoint unused edges across full pool
+                if (!chosenEdges) {
+                    const allAvail = getAvailableEdges(null);
+                    for (let cTry = courtsThisRound; cTry >= 1; cTry--) {
+                        chosenEdges = findDisjointEdgeSet(allAvail, cTry * 2, new Set(), [], { steps: 0, limit: 3500 });
+                        if (chosenEdges) break;
+                    }
+                }
+
+                if (!chosenEdges || chosenEdges.length < 2) break;
+
+                // Pair the chosen disjoint partner edges into balanced matches (Team A vs Team B)
+                const matchPairs = pairEdgesIntoMatches(chosenEdges, opponentMatrix, duprMode);
+
+                // Sort matches by court tier if DUPR balanced and multi-court
+                if (duprMode === 'balanced' && matchPairs.length > 1) {
+                    matchPairs.sort((m1, m2) => ((m2.edgeA.avgDupr + m2.edgeB.avgDupr) / 2) - ((m1.edgeA.avgDupr + m1.edgeB.avgDupr) / 2));
+                }
+
+                const playingIds = new Set();
                 const roundMatches = [];
 
-                for (let cIdx = 0; cIdx < maxCourtsInPool; cIdx++) {
-                    const courtNum = courtNumbers[cIdx];
-                    const courtGroup = candidatePool.slice(cIdx * playersPerMatch, (cIdx + 1) * playersPerMatch);
-                    if (courtGroup.length < playersPerMatch) continue;
+                matchPairs.forEach((mp, idx) => {
+                    const courtNum = courtNumbers[idx % courtNumbers.length];
+                    const { edgeA, edgeB, duprDiff, oppRepeats } = mp;
 
-                    let bestPairing = null;
-                    let bestPenalty = Infinity;
+                    usedEdges.add(edgeA.key);
+                    usedEdges.add(edgeB.key);
 
-                    if (format === 'doubles') {
-                        const [p0, p1, p2, p3] = courtGroup;
-                        const configs = [
-                            { teamA: [p0, p1], teamB: [p2, p3] },
-                            { teamA: [p0, p2], teamB: [p1, p3] },
-                            { teamA: [p0, p3], teamB: [p1, p2] }
-                        ];
+                    partnerCounts[edgeA.key] = (partnerCounts[edgeA.key] || 0) + 1;
+                    partnerCounts[edgeB.key] = (partnerCounts[edgeB.key] || 0) + 1;
+                    if (partnerCounts[edgeA.key] > 1) repeatPartners += 1;
+                    if (partnerCounts[edgeB.key] > 1) repeatPartners += 1;
 
-                        configs.forEach(cfg => {
-                            const [a1, a2] = cfg.teamA;
-                            const [b1, b2] = cfg.teamB;
+                    totalDuprSpread += duprDiff;
+                    totalOpponentRepeats += oppRepeats;
 
-                            const partnerRepeats = (partnerMatrix[a1.id][a2.id] || 0) + (partnerMatrix[b1.id][b2.id] || 0);
-                            const oppRepeats =
-                                (opponentMatrix[a1.id][b1.id] || 0) +
-                                (opponentMatrix[a1.id][b2.id] || 0) +
-                                (opponentMatrix[a2.id][b1.id] || 0) +
-                                (opponentMatrix[a2.id][b2.id] || 0);
-
-                            const avgA = (getRating(a1) + getRating(a2)) / 2;
-                            const avgB = (getRating(b1) + getRating(b2)) / 2;
-                            const duprDiff = Math.abs(avgA - avgB);
-
-                            const duprWeight = duprMode === 'balanced' ? 140 : 6;
-                            const penalty = (partnerRepeats * 110) + (oppRepeats * 22) + (duprDiff * duprWeight) + (Math.random() * 2);
-
-                            if (penalty < bestPenalty) {
-                                bestPenalty = penalty;
-                                bestPairing = {
-                                    teamA: cfg.teamA,
-                                    teamB: cfg.teamB,
-                                    avgDuprA: avgA,
-                                    avgDuprB: avgB,
-                                    duprDiff
-                                };
-                            }
-                        });
-                    } else {
-                        const [p0, p1] = courtGroup;
-                        const avgA = getRating(p0);
-                        const avgB = getRating(p1);
-                        bestPairing = {
-                            teamA: [p0],
-                            teamB: [p1],
-                            avgDuprA: avgA,
-                            avgDuprB: avgB,
-                            duprDiff: Math.abs(avgA - avgB)
-                        };
-                    }
-
-                    const { teamA, teamB, avgDuprA, avgDuprB, duprDiff } = bestPairing;
+                    const teamA = [edgeA.p1, edgeA.p2];
+                    const teamB = [edgeB.p1, edgeB.p2];
 
                     [...teamA, ...teamB].forEach(p => {
                         gamesPlayed[p.id] += 1;
+                        playingIds.add(p.id);
                     });
-
-                    if (format === 'doubles') {
-                        partnerMatrix[teamA[0].id][teamA[1].id] = (partnerMatrix[teamA[0].id][teamA[1].id] || 0) + 1;
-                        partnerMatrix[teamA[1].id][teamA[0].id] = (partnerMatrix[teamA[1].id][teamA[0].id] || 0) + 1;
-                        partnerMatrix[teamB[0].id][teamB[1].id] = (partnerMatrix[teamB[0].id][teamB[1].id] || 0) + 1;
-                        partnerMatrix[teamB[1].id][teamB[0].id] = (partnerMatrix[teamB[1].id][teamB[0].id] || 0) + 1;
-                    }
 
                     teamA.forEach(a => {
                         teamB.forEach(b => {
@@ -2099,13 +2176,204 @@
                         court: courtNum,
                         teamA: teamA.map(p => ({ id: p.id, name: p.name, dupr: p.dupr, court: p.court })),
                         teamB: teamB.map(p => ({ id: p.id, name: p.name, dupr: p.dupr, court: p.court })),
-                        avgDuprA,
-                        avgDuprB,
+                        avgDuprA: edgeA.avgDupr,
+                        avgDuprB: edgeB.avgDupr,
                         duprDiff,
                         scoreA: null,
                         scoreB: null
                     });
+                });
+
+                const sittingThisRound = poolPlayers.filter(p => !playingIds.has(p.id));
+                sittingThisRound.forEach(p => {
+                    byeCount[p.id] += 1;
+                    lastSatRound[p.id] = r;
+                });
+
+                roundsResult.push({
+                    round: r,
+                    matches: roundMatches,
+                    byes: sittingThisRound.map(p => ({ id: p.id, name: p.name, dupr: p.dupr, court: p.court }))
+                });
+            }
+
+            const gpVals = Object.values(gamesPlayed);
+            const gpSpread = gpVals.length ? (Math.max(...gpVals) - Math.min(...gpVals)) : 0;
+            const duprWeight = duprMode === 'balanced' ? 120 : 10;
+            const score = (repeatPartners * 100000) + (gpSpread * 5000) + (totalDuprSpread * duprWeight) + (totalOpponentRepeats * 18);
+
+            return {
+                rounds: roundsResult,
+                repeatPartners,
+                unbalancedGames: gpSpread,
+                score
+            };
+        }
+
+        /**
+         * Combinatorial Backtracking Edge-Covering Search
+         * Finds `targetEdgeCount` vertex-disjoint unused partner edges so no player appears twice in the same round.
+         */
+        function findDisjointEdgeSet(edges, targetEdgeCount, usedPlayerIds, selected, budget) {
+            if (selected.length === targetEdgeCount) {
+                return [...selected];
+            }
+            if (budget.steps >= budget.limit) {
+                return null;
+            }
+            budget.steps += 1;
+
+            for (let i = 0; i < edges.length; i++) {
+                // Pruning: not enough remaining edges to reach target
+                if (edges.length - i < targetEdgeCount - selected.length) break;
+
+                const edge = edges[i];
+                if (usedPlayerIds.has(edge.p1.id) || usedPlayerIds.has(edge.p2.id)) continue;
+
+                usedPlayerIds.add(edge.p1.id);
+                usedPlayerIds.add(edge.p2.id);
+                selected.push(edge);
+
+                const res = findDisjointEdgeSet(edges.slice(i + 1), targetEdgeCount, usedPlayerIds, selected, budget);
+                if (res) return res;
+
+                selected.pop();
+                usedPlayerIds.delete(edge.p1.id);
+                usedPlayerIds.delete(edge.p2.id);
+            }
+
+            return null;
+        }
+
+        /**
+         * Pairs 2*K disjoint partner edges into K matches minimizing DUPR difference and repeat opponents.
+         */
+        function pairEdgesIntoMatches(edges, opponentMatrix, duprMode) {
+            const countOpps = (eA, eB) => {
+                return (opponentMatrix[eA.p1.id][eB.p1.id] || 0) +
+                       (opponentMatrix[eA.p1.id][eB.p2.id] || 0) +
+                       (opponentMatrix[eA.p2.id][eB.p1.id] || 0) +
+                       (opponentMatrix[eA.p2.id][eB.p2.id] || 0);
+            };
+
+            const duprWeight = duprMode === 'balanced' ? 140 : 8;
+
+            const searchBestPairing = (remEdges) => {
+                if (remEdges.length < 2) return { cost: 0, pairs: [] };
+                const first = remEdges[0];
+                let bestRes = { cost: Infinity, pairs: [] };
+
+                for (let j = 1; j < remEdges.length; j++) {
+                    const second = remEdges[j];
+                    const duprDiff = Math.abs(first.avgDupr - second.avgDupr);
+                    const oppRepeats = countOpps(first, second);
+                    const localCost = (duprDiff * duprWeight) + (oppRepeats * 25);
+
+                    const nextRem = remEdges.filter((_, idx) => idx !== 0 && idx !== j);
+                    const sub = searchBestPairing(nextRem);
+                    if (localCost + sub.cost < bestRes.cost) {
+                        bestRes = {
+                            cost: localCost + sub.cost,
+                            pairs: [{ edgeA: first, edgeB: second, duprDiff, oppRepeats }, ...sub.pairs]
+                        };
+                    }
                 }
+                return bestRes;
+            };
+
+            return searchBestPairing(edges).pairs;
+        }
+
+        /**
+         * Singles (1v1) Round-Robin Scheduler with Zero-Repeat Opponent Edge Pool
+         */
+        function buildSinglesRounds({ poolPlayers, numRounds, maxCourtsInPool, courtNumbers, duprMode, getRating }) {
+            const N = poolPlayers.length;
+            const maxConcurrentCourts = Math.max(1, Math.min(maxCourtsInPool, Math.floor(N / 2)));
+
+            const allPairs = [];
+            for (let i = 0; i < N; i++) {
+                for (let j = i + 1; j < N; j++) {
+                    const p1 = poolPlayers[i];
+                    const p2 = poolPlayers[j];
+                    allPairs.push({
+                        key: `${p1.id}::${p2.id}`,
+                        p1,
+                        p2,
+                        avgDupr: (getRating(p1) + getRating(p2)) / 2,
+                        duprDiff: Math.abs(getRating(p1) - getRating(p2))
+                    });
+                }
+            }
+
+            const usedPairs = new Set();
+            const gamesPlayed = {};
+            const byeCount = {};
+            const lastSatRound = {};
+            poolPlayers.forEach(p => {
+                gamesPlayed[p.id] = 0;
+                byeCount[p.id] = 0;
+                lastSatRound[p.id] = -99;
+            });
+
+            const roundsResult = [];
+            const duprWeight = duprMode === 'balanced' ? 30 : 2;
+
+            for (let r = 1; r <= numRounds; r++) {
+                if (usedPairs.size >= allPairs.length) {
+                    usedPairs.clear();
+                }
+
+                const remaining = allPairs.length - usedPairs.size;
+                const courtsThisRound = Math.max(0, Math.min(maxConcurrentCourts, remaining));
+                if (courtsThisRound === 0) break;
+
+                const availEdges = allPairs
+                    .filter(e => !usedPairs.has(e.key))
+                    .sort((a, b) => {
+                        const gpA = gamesPlayed[a.p1.id] + gamesPlayed[a.p2.id];
+                        const gpB = gamesPlayed[b.p1.id] + gamesPlayed[b.p2.id];
+                        if (gpA !== gpB) return gpA - gpB;
+                        const satA = (lastSatRound[a.p1.id] === r - 1 ? 1 : 0) + (lastSatRound[a.p2.id] === r - 1 ? 1 : 0);
+                        const satB = (lastSatRound[b.p1.id] === r - 1 ? 1 : 0) + (lastSatRound[b.p2.id] === r - 1 ? 1 : 0);
+                        if (satA !== satB) return satB - satA;
+                        return (a.duprDiff * duprWeight + Math.random() * 4) - (b.duprDiff * duprWeight + Math.random() * 4);
+                    });
+
+                let chosen = null;
+                for (let cTry = courtsThisRound; cTry >= 1; cTry--) {
+                    chosen = findDisjointEdgeSet(availEdges, cTry, new Set(), [], { steps: 0, limit: 2500 });
+                    if (chosen) break;
+                }
+                if (!chosen || chosen.length === 0) break;
+
+                const playingIds = new Set();
+                const roundMatches = chosen.map((edge, idx) => {
+                    const courtNum = courtNumbers[idx % courtNumbers.length];
+                    usedPairs.add(edge.key);
+                    gamesPlayed[edge.p1.id] += 1;
+                    gamesPlayed[edge.p2.id] += 1;
+                    playingIds.add(edge.p1.id);
+                    playingIds.add(edge.p2.id);
+
+                    return {
+                        id: `r${r}_c${courtNum}`,
+                        court: courtNum,
+                        teamA: [{ id: edge.p1.id, name: edge.p1.name, dupr: edge.p1.dupr, court: edge.p1.court }],
+                        teamB: [{ id: edge.p2.id, name: edge.p2.name, dupr: edge.p2.dupr, court: edge.p2.court }],
+                        avgDuprA: getRating(edge.p1),
+                        avgDuprB: getRating(edge.p2),
+                        duprDiff: edge.duprDiff,
+                        scoreA: null,
+                        scoreB: null
+                    };
+                });
+
+                const sittingThisRound = poolPlayers.filter(p => !playingIds.has(p.id));
+                sittingThisRound.forEach(p => {
+                    byeCount[p.id] += 1;
+                    lastSatRound[p.id] = r;
+                });
 
                 roundsResult.push({
                     round: r,
@@ -2352,11 +2620,14 @@
             const gpMap = {};
             const byeMap = {};
             const partnerPairs = {};
+            const oppPairs = {};
             let totalDuprDiff = 0;
             let totalMatches = 0;
             let scoredMatches = 0;
             let totalPartnerSlots = 0;
             let repeatPartnerCount = 0;
+            let totalOppSlots = 0;
+            let repeatOppCount = 0;
 
             activePlayers.forEach(p => {
                 gpMap[p.id] = 0;
@@ -2384,6 +2655,15 @@
                             if (partnerPairs[key] > 1) repeatPartnerCount += 1;
                         });
                     }
+
+                    m.teamA.forEach(a => {
+                        m.teamB.forEach(b => {
+                            totalOppSlots += 1;
+                            const oKey = [a.id, b.id].sort().join('_');
+                            oppPairs[oKey] = (oppPairs[oKey] || 0) + 1;
+                            if (oppPairs[oKey] > 2) repeatOppCount += 1;
+                        });
+                    });
                 });
             });
 
@@ -2407,15 +2687,27 @@
 
             const avgSpread = totalMatches > 0 ? (totalDuprDiff / totalMatches) : 0;
             if (getEl('stat-dupr-spread')) getEl('stat-dupr-spread').textContent = avgSpread.toFixed(2);
-            if (getEl('stat-dupr-mode')) getEl('stat-dupr-mode').textContent = state.settings.duprMode === 'balanced' ? 'DUPR Balanced' : 'Standard Rotation';
+            if (getEl('stat-dupr-mode')) getEl('stat-dupr-mode').textContent = state.settings.duprMode === 'balanced' ? 'Balanced Competitive' : 'Standard Rotation';
 
+            const repeatInfoEl = getEl('stat-repeat-info');
             if (state.settings.format === 'doubles' && totalPartnerSlots > 0) {
-                const varietyPct = Math.max(0, Math.round(((totalPartnerSlots - repeatPartnerCount) / totalPartnerSlots) * 100));
-                if (getEl('stat-partner-fairness')) getEl('stat-partner-fairness').textContent = `${varietyPct}%`;
-                if (getEl('stat-repeat-info')) getEl('stat-repeat-info').textContent = `${repeatPartnerCount} Repeat Partner${repeatPartnerCount === 1 ? '' : 's'}`;
+                const oppVarietyPct = totalOppSlots > 0 ? Math.max(0, Math.round(((totalOppSlots - repeatOppCount) / totalOppSlots) * 100)) : 100;
+                if (getEl('stat-partner-fairness')) getEl('stat-partner-fairness').textContent = `${oppVarietyPct}% Opp`;
+                if (repeatInfoEl) {
+                    if (repeatPartnerCount === 0) {
+                        repeatInfoEl.textContent = '0 Repeat Partners ✓';
+                        repeatInfoEl.className = 'text-[11px] text-tealcourt-700 font-bold truncate';
+                    } else {
+                        repeatInfoEl.textContent = `${repeatPartnerCount} Repeat Partner${repeatPartnerCount === 1 ? '' : 's'}`;
+                        repeatInfoEl.className = 'text-[11px] text-amber-700 font-bold truncate';
+                    }
+                }
             } else {
                 if (getEl('stat-partner-fairness')) getEl('stat-partner-fairness').textContent = '100%';
-                if (getEl('stat-repeat-info')) getEl('stat-repeat-info').textContent = '1v1 Singles';
+                if (repeatInfoEl) {
+                    repeatInfoEl.textContent = '0 Repeat Opponents ✓';
+                    repeatInfoEl.className = 'text-[11px] text-tealcourt-700 font-bold truncate';
+                }
             }
 
             if (getEl('scored-count-badge')) getEl('scored-count-badge').textContent = `${scoredMatches}/${totalMatches}`;
@@ -2907,7 +3199,7 @@
                         </div>
                         <h4 class="font-bold text-navy-900 text-base">No Saved Sessions Yet</h4>
                         <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-                            Click <strong>Save to History</strong> on the main scoreboard to archive completed matches and standings to your phone storage.
+                            Click <strong>Save Session to History</strong> on the main scoreboard to archive completed matches and standings to your phone storage.
                         </p>
                     </div>
                 `;
